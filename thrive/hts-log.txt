@@ -1,0 +1,53 @@
+HTTrack3.52-0 launched on Mon, 21 Dec 2026 02:13:35 at https://www.thrivedc.org/ +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar
+(webhttrack -q -%i -w https://www.thrivedc.org/ -O1 /Users/acvs/clone4/thrive -%P -N0 -s2 -p3 -D -a -K0 -c4 -%k -A100000 -F "Mozilla/5.0 (compatible; HTTrack/3.x; +https://www.httrack.com/)" -%F "<!-- Mirrored from {url} by HTTrack Website Copier/3.x [XR&CO], {date} -->" +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar -u1 -%s -%u -f2 -%I0 -%f )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+02:13:58	Info: 	Retry after error -4 (No data (connection closed)) at link https://www.thrivedc.org/xmlrpc.php?rsd (from https://www.thrivedc.org/)
+02:13:59	Info: 	Retry after error -5 (Unable to get server's address: host name does not exist) at link https://static.elevate.salesforce.org/donation-widget/sdk.js (from https://www.thrivedc.org/)
+02:14:00	Error: 	"Forbidden" (403) at link https://chimpstatic.com/mcjs-connected/js/users/fe91a81ebe4a57eaf4c747feb/bef44401e0e959b7f63ca2818.js (from https://www.thrivedc.org/)
+02:14:00	Error: 	"Bad Request" (400) at link https://www.googletagmanager.com/gtm.js?id= (from https://www.thrivedc.org/)
+02:14:33	Info: 	Retry after error -4 (No data (connection closed)) at link https://www.thrivedc.org/joinourmission/ (from https://www.thrivedc.org/)
+02:14:33	Info: 	Retry after error -4 (No data (connection closed)) at link https://www.thrivedc.org/xmlrpc.php?rsd (from https://www.thrivedc.org/)
+02:14:33	Info: 	Retry after error -5 (Unable to get server's address: host name does not exist (cached)) at link https://static.elevate.salesforce.org/donation-widget/sdk.js (from https://www.thrivedc.org/)
+02:14:33	Error: 	"Not Found" (404) at link https://www.thrivedc.org/signals/config/ (from https://connect.facebook.net/en_US/fbevents.js)
+02:14:33	Error: 	"Not Found" (404) at link https://www.thrivedc.org/signals/plugins/ (from https://connect.facebook.net/en_US/fbevents.js)
+02:14:33	Error: 	"Not Found" (404) at link https://www.thrivedc.org/signals/iwl.js (from https://connect.facebook.net/en_US/fbevents.js)
+02:14:33	Error: 	"Not Found" (404) at link https://www.thrivedc.org/signals/iwl.js?pixel_id= (from https://connect.facebook.net/en_US/fbevents.js)
+02:14:33	Info: 	Retry after error -5 (Unable to get server's address: host name does not exist) at link https://staging3..org/wp-content/uploads/2022/04/maxine-1-scaled.jpg (from https://www.thrivedc.org/wp-content/uploads/oxygen/css/12622.css?cache=1797102455&ver=7.2)
+02:14:33	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=12618
+02:14:33	Warning: 	File has moved from https://www.thrivedc.org/?p=12618 to https://www.thrivedc.org/forclients/
+02:14:33	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=12612
+02:14:33	Warning: 	File has moved from https://www.thrivedc.org/?p=12612 to https://www.thrivedc.org/ourwork/
+02:14:35	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=12610
+02:14:35	Warning: 	File has moved from https://www.thrivedc.org/?p=12610 to https://www.thrivedc.org/aboutus/
+02:14:36	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=13156
+02:14:36	Warning: 	File has moved from https://www.thrivedc.org/?p=13156 to https://www.thrivedc.org/aboutus/financials/
+02:14:37	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=13154
+02:14:37	Warning: 	File has moved from https://www.thrivedc.org/?p=13154 to https://www.thrivedc.org/aboutus/partners/
+02:14:37	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=12649
+02:14:37	Warning: 	File has moved from https://www.thrivedc.org/?p=12649 to https://www.thrivedc.org/volunteer/
+02:14:38	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=13158
+02:14:38	Warning: 	File has moved from https://www.thrivedc.org/?p=13158 to https://www.thrivedc.org/aboutus/careers/
+02:14:38	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=12620
+02:14:38	Warning: 	File has moved from https://www.thrivedc.org/?p=12620 to https://www.thrivedc.org/donate/
+02:14:38	Warning: 	Moved Permanently for https://www.thrivedc.org/donate-3/
+02:14:38	Warning: 	File has moved from https://www.thrivedc.org/donate-3/ to https://www.thrivedc.org/
+02:14:38	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=12692
+02:14:38	Warning: 	File has moved from https://www.thrivedc.org/?p=12692 to https://www.thrivedc.org/waystogive/
+02:14:38	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=12647
+02:14:38	Warning: 	File has moved from https://www.thrivedc.org/?p=12647 to https://www.thrivedc.org/wishlist/
+02:14:41	Error: 	"No data (connection closed)" (-4) after 2 retries at link https://www.thrivedc.org/xmlrpc.php?rsd (from https://www.thrivedc.org/)
+02:14:41	Error: 	"Unable to get server's address: host name does not exist (cached)" (-5) after 2 retries at link https://static.elevate.salesforce.org/donation-widget/sdk.js (from https://www.thrivedc.org/)
+02:14:41	Info: 	Retry after error -5 (Unable to get server's address: host name does not exist (cached)) at link https://staging3..org/wp-content/uploads/2022/04/maxine-1-scaled.jpg (from https://www.thrivedc.org/wp-content/uploads/oxygen/css/12622.css?cache=1797102455&ver=7.2)
+02:14:41	Warning: 	Moved Permanently for https://www.thrivedc.org/?p=13289
+02:14:41	Warning: 	File has moved from https://www.thrivedc.org/?p=13289 to https://www.thrivedc.org/joinourmission/
+02:14:41	Error: 	"Unable to get server's address: host name does not exist (cached)" (-5) after 2 retries at link https://staging3..org/wp-content/uploads/2022/04/maxine-1-scaled.jpg (from https://www.thrivedc.org/wp-content/uploads/oxygen/css/12622.css?cache=1797102455&ver=7.2)
+
+HTTrack Website Copier/3.52-0 mirror complete in 1 minutes 6 seconds : 175 links scanned, 146 files written (103586716 bytes overall) [101497225 bytes received at 1537836 bytes/sec], 3334368 bytes transferred using HTTP compression in 85 files, ratio 22%, 6.2 requests per connection
+(9 errors, 24 warnings, 7 messages)
+(3 links failed to transfer, so the mirror is incomplete)
+(Some links above the start directory were not mirrored. Pass -B (--can-go-up-and-down) to mirror them.)
