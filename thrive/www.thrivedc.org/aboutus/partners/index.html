@@ -1213,6 +1213,151 @@ src="https://www.facebook.com/tr?id=858295288497385&amp;ev=PageView&amp;noscript
 		
 		
 	</script><!-- /WP_FOOTER --> 
+
+     <style>
+.a11y-skip{position:absolute;left:8px;top:-100px;z-index:100000;background:#fff;color:#000;padding:12px 16px}
+.a11y-skip:focus{top:8px}
+:focus-visible{outline:3px solid #1a5fb4!important;outline-offset:2px;box-shadow:0 0 0 6px #fff}
+.menu-item-has-children:focus-within>.sub-menu{visibility:visible!important;opacity:1!important;transform:none!important}
+.a11y-btn{display:block;margin:8px auto;padding:8px 14px;background:#fff;color:#000;border:2px solid #000;cursor:pointer}
+</style>
+<script>
+window.addEventListener('load', function () {
+  var $$ = function (s) { return document.querySelectorAll(s); };
+  var set = function (s, attrs) {
+    $$(s).forEach(function (el) { for (var k in attrs) el.setAttribute(k, attrs[k]); });
+  };
+  var button = function (el, label) {
+    el.setAttribute('role', 'button'); el.tabIndex = 0;
+    if (label) el.setAttribute('aria-label', label);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  };
+  var newButton = function (text) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'a11y-btn'; b.textContent = text; return b;
+  };
+
+  /* Landmarks and skip link */
+  var main = document.querySelector('.ct-inner-content');
+  set('.ct-inner-content', {role: 'main', tabindex: '-1', id: main.id});
+  set('#section-60-12706', {role: 'contentinfo'});
+  set('#-pro-menu-59-12606', {role: 'navigation', 'aria-label': 'Main'});
+  var skip = document.createElement('a');
+  skip.href = '#' + main.id; skip.className = 'a11y-skip'; skip.textContent = 'Skip to main content';
+  skip.addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation(); main.focus(); main.scrollIntoView();
+  });
+  document.body.prepend(skip);
+  $$('.ct-inner-content a[href^="#section"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = document.querySelector(a.getAttribute('href'));
+      t.tabIndex = -1; t.focus({preventScroll: true});
+    });
+  });
+
+  /* Links and icons */
+  $$('.oxy-social-icons a').forEach(function (a) {
+    var name = a.className.replace('oxy-social-icons-', '');
+    a.setAttribute('aria-label', 'Thrive DC on ' + name + ' (opens in a new tab)');
+  });
+  set('a[target="_blank"]', {rel: 'noopener noreferrer'});
+  set('svg', {'aria-hidden': 'true', focusable: 'false'});
+  set('#link-111-13156', {'aria-label': 'Go to financial documents'});
+
+  /* Images */
+  var alts = {
+    'image-52-12606': 'Thrive DC home', 'image-56-12697': 'Thrive DC home',
+    'image-12-13156': 'Candid profile', 'image-13-13156': 'Charity Navigator profile',
+    'image-14-13156': 'Spur Local profile',
+    'image-352-13154': 'DC Central Kitchen', 'image-461-13154': 'Target',
+    'image-503-13154': 'The Church of Jesus Christ of Latter-day Saints'
+  };
+  for (var id in alts) set('#' + id, {alt: alts[id]});
+  var target = document.getElementById('image-461-13154');
+  if (target) target.removeAttribute('srcset');
+
+  /* Headings, donor lists, quote */
+  set('#headline-232-13154,#headline-239-13154,.fin_head', {role: 'heading', 'aria-level': '2'});
+  set('#headline-13-13154,#headline-140-13154,#headline-144-13154,#headline-147-13154,#headline-154-13154',
+      {role: 'heading', 'aria-level': '3'});
+  ['502', '381', '394', '66', '481', '137', '139'].forEach(function (n) {
+    var h = document.getElementById('headline-' + n + '-13154');
+    if (!h) return;
+    var items = h.innerHTML.split(/<br\s*\/?>/i).filter(function (x) { return x.trim(); });
+    h.setAttribute('role', 'presentation');
+    h.innerHTML = '<span role="list" style="display:block">' + items.map(function (x) {
+      return '<span role="listitem" style="display:block">' + x + '</span>';
+    }).join('') + '</span>';
+  });
+  var q = document.getElementById('headline-194-13154');
+  if (q) {
+    q.setAttribute('role', 'presentation');
+    q.innerHTML = '<span role="blockquote" style="display:block">' + q.innerHTML + '</span>';
+  }
+
+  /* Menu, footer accordions, mailing list */
+  $$('.oxy-pro-menu-mobile-open-icon').forEach(function (el) { button(el, 'Open menu'); });
+  $$('.oxy-pro-menu-mobile-close-icon').forEach(function (el) { button(el, 'Close menu'); });
+  $$('.menu-item-has-children > a:not([href])').forEach(function (el) { button(el); });
+  $$('.menu-item-has-children').forEach(function (li) {
+    li.addEventListener('focusin', function () { jQuery(li).trigger('mouseover'); });
+    li.addEventListener('focusout', function (e) {
+      if (!li.contains(e.relatedTarget)) jQuery(li).trigger('mouseout');
+    });
+  });
+  $$('.oxy-toggle').forEach(function (t) {
+    button(t);
+    var sync = function () {
+      t.setAttribute('aria-expanded', t.nextElementSibling.style.display !== 'none');
+    };
+    sync();
+    t.addEventListener('click', function () { setTimeout(sync, 0); });
+  });
+  var join = document.getElementById('headline-284-12706');
+  if (join) button(join);
+
+  /* Signup popup */
+  var modal = document.querySelector('.oxy-modal-backdrop');
+  if (modal) {
+    var box = modal.querySelector('.ct-modal'), opener = null, open = false;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Join our mailing list');
+    set('.oxy-modal-backdrop iframe', {title: 'Mailing list signup form'});
+    var close = newButton('Close'); close.className += ' oxy-close-modal';
+    box.prepend(close);
+    new MutationObserver(function () {
+      var live = modal.classList.contains('live');
+      if (live === open) return;
+      open = live;
+      if (live) opener = document.activeElement;
+      Array.from(document.body.children).forEach(function (el) { if (el !== modal) el.inert = live; });
+      if (live) setTimeout(function () { close.focus(); }, 600);
+      else if (opener) opener.focus();
+    }).observe(modal, {attributes: true, attributeFilter: ['class']});
+  }
+
+  /* Slideshows */
+  var auto = document.getElementById('slider-201-13154');
+  if (auto) {
+    var slides = jQuery(auto).find('.oxygen-unslider-container');
+    var pause = newButton('Pause slideshow'), paused = false;
+    pause.addEventListener('click', function () {
+      paused = !paused;
+      slides.unslider(paused ? 'stop' : 'start');
+      pause.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+    });
+    auto.after(pause);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause.click();
+  }
+  $$('.unslider-arrow').forEach(function (el) {
+    button(el, el.classList.contains('next') ? 'Next slide' : 'Previous slide');
+  });
+  $$('.unslider-nav li').forEach(function (el, i) { button(el, 'Show slide ' + (i + 1)); });
+});
+</script>
+
 </body>
 
 <!-- Mirrored from https://www.thrivedc.org/aboutus/partners/ by HTTrack Website Copier/3.x [XR&CO], Mon, 21 Dec 2026 07:14:22 GMT -->
